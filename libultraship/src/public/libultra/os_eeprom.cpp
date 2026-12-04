@@ -1,5 +1,11 @@
 #include "libultraship/libultraship.h"
 
+#include "Context.h"
+
+static std::string GetSavePath() {
+    return Ship::Context::GetPathRelativeToAppDirectory("default.sav");
+}
+
 extern "C" {
 
 int32_t osEepromProbe(OSMesgQueue* mq) {
@@ -10,7 +16,7 @@ int32_t osEepromLongRead(OSMesgQueue* mq, uint8_t address, uint8_t* buffer, int3
     u8 content[512];
     s32 ret = -1;
 
-    FILE* fp = fopen("default.sav", "rb");
+    FILE* fp = fopen(GetSavePath().c_str(), "rb");   // em osEepromLongRead
     if (fp == NULL) {
         return -1;
     }
@@ -34,7 +40,7 @@ int32_t osEepromLongWrite(OSMesgQueue* mq, uint8_t address, uint8_t* buffer, int
     }
     memcpy(content + address * 8, buffer, length);
 
-    FILE* fp = fopen("default.sav", "wb");
+    FILE* fp = fopen(GetSavePath().c_str(), "wb");   // em osEepromLongWrite
     if (fp == NULL) {
         return -1;
     }

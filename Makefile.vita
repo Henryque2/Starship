@@ -35,7 +35,7 @@ SOURCES	:= $(foreach dir,$(SOURCE_FOLDERS), $(wildcard $(dir)/*)) $(LUS_SOURCES)
 INCLUDES := $(LUS_INCLUDES) $(TORCH_INCLUDES) \
 	include vita src . spdlog/include
 
-LIBS = -lstorm -lgfxd -lbzip2 -lzip -lzstd -lz -lyaml-cpp -llzma -lssl -lcrypto -lstdc++ -lpng \
+LIBS = -lstorm -lgfxd -lzip -lbz2 -lzstd -lz -lyaml-cpp -llzma -lssl -lcrypto -lstdc++ -lpng \
 	-Wl,--whole-archive -lpthread -Wl,--no-whole-archive \
 	-ltinyxml2 -lSDL2 -lvorbisfile -lvorbis -logg -lvitaGL -lvitashark -lSceShaccCgExt -ltaihen_stub -lmathneon -lSceAudioIn_stub \
 	-lSceIme_stub -lSceKernelDmacMgr_stub -lSceGxm_stub -lSceDisplay_stub -lSceTouch_stub -lSceHid_stub -lSceCtrl_stub -lSceNet_stub \
@@ -115,7 +115,7 @@ CVAR_PREFIX_GENERAL := gGeneral
 CVAR_PREFIX_REMOTE := gRemote
 
 PREFIX  = arm-vita-eabi
-CC      = $(PREFIX)-gcc
+CC      = $(PREFIX)-gcc -std=gnu17 -fpermissive
 CXX      = $(PREFIX)-g++
 CFLAGS  = -fno-lto -g -Wl,-q -O3 -ffast-math -fno-short-enums -fsigned-char \
 		$(foreach dir,$(INCLUDES),-I$(dir)) \
@@ -161,7 +161,7 @@ CFLAGS  = -fno-lto -g -Wl,-q -O3 -ffast-math -fno-short-enums -fsigned-char \
 		-DCVAR_PREFIX_ADVANCED_RESOLUTION=\"gAdvancedResolution\" \
 		-DCVAR_AUDIO_CHANNELS_SETTING=\"gAudioChannelsSetting\"
 
-CXXFLAGS  = $(CFLAGS) -fexceptions -std=gnu++20 -fpermissive
+CXXFLAGS  = $(CFLAGS) -fexceptions -std=gnu++20 -fpermissive -fno-access-control
 ASFLAGS = $(CFLAGS)
 
 all: $(TARGET).vpk
